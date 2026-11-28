@@ -1,4 +1,6 @@
-# 🔐 Projeto Kali Linux - Medusa — Auditoria de Autenticação
+# 🔐 Auditoria de Autenticação com Kali Linux e Medusa
+
+**Laboratório prático em serviços de rede (FTP e SMB) e aplicações web (DVWA)**
 
 ![Kali Linux](https://img.shields.io/badge/Kali%20Linux-Security-blue?logo=kalilinux)
 ![Medusa](https://img.shields.io/badge/Medusa-Password%20Auditing-red)
@@ -6,88 +8,98 @@
 ![Nmap](https://img.shields.io/badge/Nmap-Network%20Scanning-green)
 ![Status](https://img.shields.io/badge/Status-Concluído-success)
 
-## 📌 Sobre o Projeto
+> Laboratório prático de auditoria de autenticação, reconhecimento de serviços, enumeração e medidas de mitigação em ambiente virtual isolado, desenvolvido no âmbito do **Bootcamp Santander — Cibersegurança do Zero à Prática (DIO)**.
 
-Este projeto foi desenvolvido como parte do **Bootcamp Santander — Cibersegurança do Zero à Prática**, oferecido pela plataforma **Digital Innovation One (DIO)**.
+---
 
-O objetivo é colocar em prática os conhecimentos adquiridos sobre auditoria de segurança, identificação de vulnerabilidades e mecanismos de autenticação, utilizando Kali Linux, Medusa e ambientes propositalmente vulneráveis.
+## Sumário
 
-Durante o laboratório, foram explorados três cenários:
+- [Sobre o Projeto](#sobre-o-projeto)
+- [Objetivos de Aprendizagem](#objetivos-de-aprendizagem)
+- [Ambiente de Laboratório](#ambiente-de-laboratório)
+- [Estrutura do Repositório](#estrutura-do-repositório)
+- [Laboratórios Práticos](#laboratórios-práticos)
+  - [01 — Auditoria de Autenticação FTP](#01--auditoria-de-autenticação-ftp)
+  - [02 — Testes de Autenticação no DVWA](#02--testes-de-autenticação-no-dvwa)
+  - [03 — Estudo de Autenticação SMB](#03--estudo-de-autenticação-smb)
+- [Principais Aprendizados](#principais-aprendizados)
+- [Considerações de Segurança](#considerações-de-segurança)
+- [Referências e Materiais de Estudo](#referências-e-materiais-de-estudo)
+- [Considerações Finais](#considerações-finais)
 
-- FTP: reconhecimento de serviços e testes de autenticação.
-- DVWA: testes de autenticação em aplicações web.
-- SMB: enumeração de usuários e estudo dos riscos de Password Spraying.
+---
 
-Todos os testes foram realizados em ambiente virtual controlado, utilizando máquinas configuradas para fins educacionais.
+## Sobre o Projeto
 
-## 🎯 Objetivos de Aprendizagem
+Este repositório documenta a prática de auditoria de segurança em mecanismos de autenticação utilizando **Kali Linux**, **Medusa** e ambientes propositalmente vulneráveis. Todos os procedimentos foram executados em uma rede virtual controlada, exclusivamente para fins educacionais.
 
-- Compreender o funcionamento de ataques de força bruta.
-- Conhecer a ferramenta Medusa e seus módulos.
-- Realizar reconhecimento de serviços utilizando Nmap.
-- Criar e utilizar wordlists de usuários e senhas.
-- Compreender vulnerabilidades em mecanismos de autenticação.
-- Identificar riscos relacionados a senhas fracas.
-- Estudar técnicas de enumeração em serviços SMB.
-- Conhecer medidas de proteção contra tentativas automatizadas.
-- Documentar procedimentos técnicos e evidências de laboratório.
+### Visão Geral dos Cenários
 
-## 🖥️ Ambiente Utilizado
+| # | Cenário | Foco do Estudo | Ferramentas Principais | Documentação |
+| :-: | :--- | :--- | :--- | :--- |
+| **01** | **FTP** | Reconhecimento de serviços e auditoria de credenciais | Nmap, Medusa | [Pasta 01 — FTP](01%20-%20GERAL%20-%20FTP/01%20-%20FTP/) |
+| **02** | **DVWA** | Autenticação em formulários web e proteções contra automação | DVWA, Medusa | [TESTES NO DVWA.txt](02%20-%20GERAL%20DVWA/TESTES%20NO%20DVWA.txt) |
+| **03** | **SMB** | Enumeração de usuários, compartilhamentos e estudo de Password Spraying | Enum4linux, Medusa, SMBClient | [ESTUDO DE AUTENTICAÇÃO SMB.txt](03%20-%20ESTUDO%20DE%20AUTENTICA%C3%87%C3%83O%20SMB/ESTUDO%20DE%20AUTENTICA%C3%87%C3%83O%20SMB.txt) |
 
-| Recurso | Descrição |
-|---|---|
-| Sistema operacional | Kali Linux |
-| Ambiente vulnerável | Metasploitable 2 |
-| Aplicação web | DVWA |
-| Virtualização | Oracle VirtualBox |
-| Reconhecimento | Nmap |
-| Enumeração SMB | Enum4linux |
-| Auditoria de autenticação | Medusa |
-| Cliente SMB | SMBClient |
+---
 
-**Configuração do laboratório:**
+## Objetivos de Aprendizagem
 
-- Duas máquinas virtuais.
-- Rede Host-Only no VirtualBox.
-- Comunicação entre Kali Linux e Metasploitable 2.
-- Ambiente isolado para realização dos testes.
+- Compreender o funcionamento de auditorias de autenticação e riscos associados a credenciais fracas ou reutilizadas.
+- Utilizar o **Nmap** para reconhecimento de portas e serviços ativos.
+- Conhecer a ferramenta **Medusa**, seus módulos e o uso de wordlists de usuários e senhas.
+- Analisar vulnerabilidades em mecanismos de autenticação de serviços de rede (FTP e SMB) e aplicações web (DVWA).
+- Aplicar técnicas de enumeração em ambientes SMB e diferenciar ataques de força bruta de *Password Spraying*.
+- Identificar e propor medidas defensivas contra tentativas automatizadas de login.
+- Documentar procedimentos técnicos, resultados e evidências de forma estruturada.
 
-## 📁 Estrutura do Projeto
+---
 
-A organização dos arquivos foi dividida em três laboratórios, contendo documentação técnica e capturas de tela.
+## Ambiente de Laboratório
+
+| Categoria | Recurso | Finalidade |
+| :--- | :--- | :--- |
+| Sistema operacional | Kali Linux | Máquina de análise e execução das ferramentas |
+| Alvo vulnerável | Metasploitable 2 | Servidor propositalmente vulnerável para testes |
+| Aplicação web | DVWA | Ambiente web para estudo de autenticação |
+| Virtualização | Oracle VirtualBox | Hospedagem e isolamento das máquinas virtuais |
+| Reconhecimento | Nmap | Descoberta de portas e versões de serviços |
+| Enumeração SMB | Enum4linux | Coleta de informações de usuários, grupos e compartilhamentos |
+| Auditoria de autenticação | Medusa | Testes controlados de credenciais |
+| Cliente SMB | SMBClient | Verificação de compartilhamentos disponíveis |
+
+**Topologia de rede:**
+- Duas máquinas virtuais (Kali Linux e Metasploitable 2) conectadas via rede **Host-Only** no VirtualBox.
+- Comunicação restrita ao ambiente virtual isolado, sem exposição externa.
+
+---
+
+## Estrutura do Repositório
 
 ```text
 Projeto-Kali-Medusa/
-│
+├── README.md
 ├── 01 - GERAL - FTP/
-│   │
 │   ├── 01 - FTP/
 │   │   ├── 01 - NMAP.txt
 │   │   ├── 02 - CRIAR ARQUIVOS DE USUÁRIOS E SENHAS.txt
 │   │   └── 03 - MEDUSA.txt
-│   │
 │   └── img/
 │       ├── 01.PNG
 │       ├── 02.PNG
 │       ├── 03.PNG
 │       ├── 04.PNG
 │       └── 05.PNG
-│
 ├── 02 - GERAL DVWA/
-│   │
 │   ├── TESTES NO DVWA.txt
-│   │
 │   └── img/
 │       ├── 01.PNG
 │       ├── 02.PNG
 │       ├── 03.PNG
 │       ├── 04.PNG
 │       └── 05.PNG
-│
 └── 03 - ESTUDO DE AUTENTICAÇÃO SMB/
-    │
     ├── ESTUDO DE AUTENTICAÇÃO SMB.txt
-    │
     └── img/
         ├── 01.PNG
         └── 02.PNG
@@ -95,93 +107,87 @@ Projeto-Kali-Medusa/
 
 ---
 
-# 🧪 LABORATÓRIOS PRÁTICOS
+## Laboratórios Práticos
 
-## 01 — Auditoria de Autenticação FTP
+### 01 — Auditoria de Autenticação FTP
 
-**Objetivo:** Compreender o funcionamento da autenticação FTP, realizar reconhecimento de serviços e estudar os riscos relacionados à utilização de senhas fracas.
+**Objetivo:** Compreender o funcionamento da autenticação no protocolo FTP, realizar o reconhecimento do serviço e avaliar os riscos do uso de senhas fracas.
 
-**Ferramentas utilizadas:**
-- Nmap
-- Medusa
-- Kali Linux
+**Ferramentas utilizadas:** Kali Linux, Nmap e Medusa.
 
-**Atividades realizadas:**
-
-1. Reconhecimento do serviço FTP utilizando Nmap.
-2. Identificação de informações sobre o serviço.
-3. Criação de wordlists de usuários e senhas.
-4. Estudo de tentativas automatizadas de autenticação utilizando Medusa.
+#### Etapas Realizadas
+1. Reconhecimento das portas e identificação do serviço FTP com Nmap.
+2. Coleta de informações sobre o serviço exposto.
+3. Criação de wordlists de usuários e senhas para o laboratório.
+4. Execução controlada de testes de autenticação com Medusa.
 5. Análise dos resultados obtidos.
 
-**Documentação técnica:**
-
+#### Documentação Técnica
 - [01 - NMAP.txt](01%20-%20GERAL%20-%20FTP/01%20-%20FTP/01%20-%20NMAP.txt)
 - [02 - CRIAR ARQUIVOS DE USUÁRIOS E SENHAS.txt](01%20-%20GERAL%20-%20FTP/01%20-%20FTP/02%20-%20CRIAR%20ARQUIVOS%20DE%20USU%C3%81RIOS%20E%20SENHAS.txt)
 - [03 - MEDUSA.txt](01%20-%20GERAL%20-%20FTP/01%20-%20FTP/03%20-%20MEDUSA.txt)
 
-### 📸 Evidências do Laboratório FTP
+#### Evidências
 
-**01 — Evidência de reconhecimento**
+<details open>
+<summary>Visualizar capturas de tela do Laboratório FTP (5 imagens)</summary>
+
+<br>
+
+**01 — Reconhecimento do serviço**
 
 ![FTP - Evidência 01](01%20-%20GERAL%20-%20FTP/img/01.PNG)
 
-**02 — Evidência de criação de wordlists**
+**02 — Criação de wordlists**
 
 ![FTP - Evidência 02](01%20-%20GERAL%20-%20FTP/img/02.PNG)
 
-**03 — Evidência de testes**
+**03 — Preparação dos testes**
 
 ![FTP - Evidência 03](01%20-%20GERAL%20-%20FTP/img/03.PNG)
 
-**04 — Evidência de execução**
+**04 — Execução da auditoria**
 
 ![FTP - Evidência 04](01%20-%20GERAL%20-%20FTP/img/04.PNG)
 
-**05 — Evidência de resultados**
+**05 — Análise dos resultados**
 
 ![FTP - Evidência 05](01%20-%20GERAL%20-%20FTP/img/05.PNG)
 
-### 🛡️ Medidas de Mitigação FTP
+</details>
 
-- Utilizar senhas fortes e exclusivas.
-- Evitar autenticação por senhas fracas.
-- Desabilitar serviços FTP quando não forem necessários.
-- Preferir protocolos seguros, como SFTP.
-- Monitorar tentativas de autenticação.
-- Restringir o acesso aos serviços por firewall.
+#### Medidas de Mitigação
+- Adotar senhas fortes e exclusivas.
+- Desabilitar o serviço FTP quando não for estritamente necessário.
+- Priorizar protocolos seguros com criptografia, como **SFTP**.
+- Monitorar e registrar tentativas de autenticação.
+- Restringir o acesso ao serviço por meio de regras de firewall.
 
 ---
 
-## 02 — Testes de Autenticação no DVWA
+### 02 — Testes de Autenticação no DVWA
 
-**Objetivo:** Compreender vulnerabilidades de autenticação em aplicações web e estudar mecanismos de proteção contra tentativas automatizadas de login.
+**Objetivo:** Compreender vulnerabilidades em formulários de autenticação web e avaliar mecanismos de defesa contra tentativas automatizadas de login.
 
-**Ferramentas utilizadas:**
-- Kali Linux
-- DVWA
-- Medusa
+**Ambiente:** `http://192.168.56.6/dvwa/login.php`  
+**Ferramentas utilizadas:** Kali Linux, DVWA e Medusa.
 
-**Ambiente:**
+#### Etapas Realizadas
+1. Acesso à interface de login da aplicação DVWA.
+2. Criação de wordlists de usuários e senhas para o cenário de teste.
+3. Configuração e execução de testes controlados de autenticação com Medusa.
+4. Análise do comportamento da aplicação e das respostas do formulário.
+5. Levantamento de mecanismos de proteção recomendados.
 
-```text
-http://192.168.56.6/dvwa/login.php
-```
-
-**Atividades realizadas:**
-
-1. Acesso à aplicação DVWA.
-2. Criação de wordlists de usuários e senhas.
-3. Estudo de tentativas automatizadas de autenticação.
-4. Utilização do Medusa para testes controlados.
-5. Análise do comportamento do formulário de login.
-6. Identificação de possíveis mecanismos de proteção.
-
-**Documentação técnica:**
-
+#### Documentação Técnica
 - [TESTES NO DVWA.txt](02%20-%20GERAL%20DVWA/TESTES%20NO%20DVWA.txt)
 
-### 📸 Evidências do Laboratório DVWA
+#### Evidências
+
+<details open>
+<summary>Visualizar capturas de tela do Laboratório DVWA (5 imagens)</summary>
+
+<br>
 
 **01 — Acesso à aplicação**
 
@@ -203,44 +209,44 @@ http://192.168.56.6/dvwa/login.php
 
 ![DVWA - Evidência 05](02%20-%20GERAL%20DVWA/img/05.PNG)
 
-### 🛡️ Medidas de Mitigação DVWA
+</details>
 
-- Implementar CAPTCHA.
-- Limitar tentativas consecutivas de login.
-- Utilizar autenticação multifator (MFA).
-- Implementar bloqueio temporário inteligente.
-- Monitorar tentativas suspeitas de autenticação.
-- Registrar eventos de login e falhas de autenticação.
+#### Medidas de Mitigação
+- Implementar **CAPTCHA** para dificultar acessos automatizados.
+- Aplicar limitação de taxa (*rate limiting*) e restrição de tentativas consecutivas de login.
+- Habilitar **autenticação multifator (MFA)**.
+- Configurar bloqueio temporário inteligente após falhas repetidas.
+- Registrar e monitorar eventos de login e falhas de autenticação.
 
 ---
 
-## 03 — Estudo de Autenticação SMB
+### 03 — Estudo de Autenticação SMB
 
-**Ambiente:** Metasploitable 2.
+**Objetivo:** Compreender o processo de enumeração de usuários e compartilhamentos em serviços SMB, bem como os riscos associados a ataques de *Password Spraying*.
 
-**Objetivo:** Compreender a enumeração de usuários em redes SMB e os riscos relacionados a ataques de Password Spraying.
+**Ambiente:** Metasploitable 2  
+**Ferramentas utilizadas:** Kali Linux, Enum4linux, Medusa e SMBClient.
 
-**Ferramentas utilizadas:**
-- Enum4linux
-- Medusa
-- SMBClient
-- Kali Linux
+#### Etapas Realizadas
+1. Enumeração de informações do serviço SMB utilizando Enum4linux.
+2. Identificação de usuários, grupos e compartilhamentos expostos.
+3. Preparação de wordlists voltadas ao cenário de *Password Spraying*.
+4. Execução de testes controlados de autenticação SMB com Medusa.
+5. Verificação de compartilhamentos disponíveis com SMBClient.
+6. Análise dos riscos identificados e definição de controles defensivos.
 
-**Atividades realizadas:**
+> [!NOTE]
+> **Observação técnica:** *Password Spraying* consiste em testar uma mesma senha comum contra diversas contas, evitando concentrar múltiplas tentativas falhas em um único usuário — diferenciando-se da força bruta tradicional, que testa várias senhas contra uma única conta.
 
-1. Enumeração de informações SMB utilizando Enum4linux.
-2. Identificação de possíveis usuários e grupos.
-3. Criação de wordlists.
-4. Estudo de Password Spraying.
-5. Testes controlados de autenticação utilizando Medusa.
-6. Verificação de compartilhamentos disponíveis utilizando SMBClient.
-7. Análise dos riscos relacionados à autenticação SMB.
-
-**Documentação técnica:**
-
+#### Documentação Técnica
 - [ESTUDO DE AUTENTICAÇÃO SMB.txt](03%20-%20ESTUDO%20DE%20AUTENTICA%C3%87%C3%83O%20SMB/ESTUDO%20DE%20AUTENTICA%C3%87%C3%83O%20SMB.txt)
 
-### 📸 Evidências do Laboratório SMB
+#### Evidências
+
+<details open>
+<summary>Visualizar capturas de tela do Laboratório SMB (2 imagens)</summary>
+
+<br>
 
 **01 — Enumeração SMB**
 
@@ -250,80 +256,50 @@ http://192.168.56.6/dvwa/login.php
 
 ![SMB - Evidência 02](03%20-%20ESTUDO%20DE%20AUTENTICA%C3%87%C3%83O%20SMB/img/02.PNG)
 
-### 🛡️ Medidas de Mitigação SMB
+</details>
 
-- Implementar políticas de senhas fortes.
-- Evitar reutilização de senhas.
-- Monitorar tentativas consecutivas de autenticação.
-- Implementar bloqueio inteligente de contas.
-- Restringir permissões de compartilhamento.
-- Desabilitar SMBv1 quando não for necessário.
-- Aplicar o princípio do menor privilégio.
-- Monitorar eventos suspeitos na rede.
-
-**Observação técnica:** Password Spraying consiste em testar uma mesma senha contra várias contas, evitando concentrar muitas tentativas em um único usuário. É diferente de testar várias senhas contra uma única conta.
+#### Medidas de Mitigação
+- Estabelecer políticas de senhas fortes e impedir a reutilização de credenciais.
+- Implementar bloqueio inteligente de contas e monitoramento de tentativas suspeitas na rede.
+- Restringir permissões de compartilhamentos e aplicar o **princípio do menor privilégio**.
+- Desabilitar versões obsoletas do protocolo, como **SMBv1**, quando não forem necessárias.
 
 ---
 
-# 📚 Principais Aprendizados
+## Principais Aprendizados
 
-Durante a execução dos laboratórios, foi possível compreender melhor:
-
-- A importância do reconhecimento de serviços antes de uma auditoria.
-- Como funcionam as tentativas automatizadas de autenticação.
-- A utilização de wordlists em testes de segurança.
-- Os riscos de senhas fracas e reutilizadas.
-- A importância da enumeração de usuários e serviços.
-- As diferenças entre ataques de força bruta e Password Spraying.
-- A necessidade de implementar mecanismos de proteção.
-- A importância de documentar evidências e resultados.
-
-## 🔒 Considerações de Segurança
-
-Todos os procedimentos documentados neste projeto possuem finalidade educacional.
-
-Os testes foram planejados para execução em máquinas virtuais e ambientes vulneráveis controlados.
-
-Não utilize essas técnicas contra sistemas, redes ou aplicações sem autorização expressa do responsável.
-
-O objetivo deste projeto é desenvolver conhecimentos em cibersegurança, auditoria de autenticação e identificação de vulnerabilidades, contribuindo para a construção de ambientes mais seguros.
+- A fase de **reconhecimento e enumeração** é essencial antes de qualquer auditoria de segurança.
+- Senhas fracas, previsíveis ou reutilizadas ampliam significativamente a superfície de risco em serviços de rede e aplicações web.
+- Compreensão prática da diferença entre **força bruta tradicional** e **Password Spraying**, assim como os controles necessários para mitigar cada cenário.
+- Relevância de combinar múltiplas camadas de defesa (políticas de senha, MFA, *rate limiting*, monitoramento e menor privilégio).
+- Importância de documentar de forma clara cada etapa, evidência e recomendação técnica.
 
 ---
 
-# 📖 Referências e Materiais de Estudo
+## Considerações de Segurança
 
-**Materiais do desafio:**
+> [!IMPORTANT]
+> Todos os procedimentos descritos neste repositório têm finalidade exclusivamente **educacional** e foram executados em máquinas virtuais isoladas configuradas para laboratório. **Nunca** utilize essas técnicas em sistemas, redes ou aplicações sem autorização expressa do responsável.
 
+O propósito deste estudo é desenvolver competências em cibersegurança, auditoria de autenticação e identificação de vulnerabilidades para contribuir na construção de ambientes mais seguros.
+
+---
+
+## Referências e Materiais de Estudo
+
+### Material do Desafio
 - [Slide — Criando um Ataque Brute Force de senhas com Medusa e Kali Linux](https://hermes.dio.me/files/assets/2dd3d3ad-b7e5-4325-8d1d-ddd8e7205fea.pdf)
 
-**Materiais complementares:**
-
+### Materiais Complementares
 - [GitHub Quick Start — DIO](https://github.com/digitalinnovationone/github-quickstart)
 - [Formação GitHub Certification](https://aline-antunes.gitbook.io/formacao-fundamentos-github)
 - [Documentação GitHub](https://docs.github.com/)
-- [GitHub Markdown](https://docs.github.com/pt/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
+- [Sintaxe básica de gravação e formatação no GitHub (Markdown)](https://docs.github.com/pt/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
 
 ---
 
-# 🎓 Créditos
+## Considerações Finais
 
-**Plataforma:** Digital Innovation One (DIO)
-
-**Programa:** Bootcamp Santander — Cibersegurança do Zero à Prática
-
-**Projeto:** Laboratório prático de auditoria de autenticação utilizando Kali Linux e Medusa.
-
----
-
-## 🚀 Considerações Finais
-
-Este projeto representa uma etapa importante da minha jornada de aprendizado em cibersegurança.
-
-Através dos laboratórios de FTP, DVWA e SMB, pude desenvolver conhecimentos práticos sobre reconhecimento de serviços, enumeração, autenticação, auditoria de senhas e medidas de proteção.
-
-Além da execução dos testes, busquei documentar cada etapa, organizar as evidências e registrar os principais aprendizados.
+Este projeto representa uma etapa importante na jornada de aprendizado em cibersegurança. Por meio dos laboratórios de **FTP**, **DVWA** e **SMB**, foi possível consolidar conhecimentos práticos sobre reconhecimento de serviços, enumeração, auditoria de autenticação e medidas de mitigação, além de estruturar a documentação técnica e as evidências de cada etapa.
 
 **Aprender, praticar, documentar e evoluir continuamente!** 🔐
-
----
-⭐ Se este projeto foi útil para seus estudos, fique à vontade para acompanhar meu repositório e minha evolução na área de cibersegurança.

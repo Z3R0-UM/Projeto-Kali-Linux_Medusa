@@ -1,0 +1,77 @@
+03 — ESTUDO DE AUTENTICAÇÃO SMB
+
+Ambiente: Metasploitable 2.
+
+Ferramentas: Enum4linux, Medusa e SMBClient.
+
+Objetivo: Compreender a enumeração de usuários em redes SMB e os riscos de ataques de Password Spraying.
+
+Mitigação: Políticas de senhas fortes, bloqueio inteligente de contas e monitoramento de tentativas de autenticação.
+
+01 — ENUMERAÇÃO SMB
+
+Simular um cenário corporativo com configurações de segurança inadequadas.
+
+Executar a enumeração de informações SMB:
+
+enum4linux -a 192.168.56.6 | tee enum4_output.txt
+
+Visualizar os resultados:
+
+less enum4_output.txt
+
+Objetivo: Identificar informações disponíveis sobre usuários, grupos e compartilhamentos da máquina.
+
+02 — CRIAÇÃO DE WORDLISTS
+
+Criar lista de usuários:
+
+echo -e "user\nmsfadmin\nservice" > smbusers.txt
+
+Criar lista de senhas:
+
+echo -e "password\n123456\nwelcome123\nmsfadmin" > senhas_spray.txt
+
+03 — PASSWORD SPRAYING COM MEDUSA
+
+Utilizar o Medusa para estudar tentativas de autenticação SMB no ambiente de laboratório autorizado.
+
+Comando:
+
+medusa -h 192.168.56.6 -U smbusers.txt -P senhas_spray.txt -M smbnt -t 2 -T 50
+
+Objetivo: Observar como tentativas de autenticação com senhas comuns podem representar riscos para contas de usuários.
+
+04 — VERIFICAÇÃO DE COMPARTILHAMENTOS SMB
+
+Utilizar o SMBClient para listar os compartilhamentos disponíveis:
+
+smbclient -L //192.168.56.6 -U msfadmin
+
+Objetivo: Verificar quais compartilhamentos SMB estão disponíveis para o usuário informado.
+
+05 — ANÁLISE DOS RESULTADOS
+
+- Identificar usuários encontrados na enumeração.
+- Verificar grupos e compartilhamentos disponíveis.
+- Observar o comportamento da autenticação SMB.
+- Identificar possíveis configurações inseguras.
+- Avaliar os riscos de utilização de senhas fracas.
+
+06 — MEDIDAS DE PROTEÇÃO
+
+Política de senhas: exigir senhas fortes e exclusivas.
+
+Bloqueio inteligente: controlar tentativas consecutivas de autenticação sem facilitar ataques de negação de serviço.
+
+Monitoramento: registrar e identificar tentativas suspeitas de login.
+
+Privilégio mínimo: limitar o acesso dos usuários aos compartilhamentos necessários.
+
+07 — CONCLUSÃO
+
+O laboratório permite compreender como a enumeração SMB pode revelar informações importantes de uma rede e como senhas fracas podem facilitar tentativas de acesso não autorizado.
+
+Também demonstra a importância de políticas de segurança, monitoramento e controle de acesso em ambientes corporativos.
+
+Observação: Os testes devem ser realizados exclusivamente em ambiente de laboratório autorizado.

@@ -1,0 +1,41 @@
+03 - MEDUSA
+
+Objetivo
+
+Conhecer a ferramenta Medusa e compreender como ela realiza testes de autenticação no serviço FTP.
+
+Ferramenta utilizada
+
+Medusa — ferramenta de auditoria de autenticação.
+
+Comando apresentado no curso
+
+medusa -h 192.168.56.6 -U users.txt -P pass.txt -M ftp -t 6
+
+Explicação dos parâmetros
+
+medusa: executa a ferramenta.
+
+-h: informa o endereço IP do alvo.
+-U: informa o arquivo de usuários.
+-P: informa o arquivo de senhas.
+-M: define o módulo utilizado (FTP).
+-t: define a quantidade de tarefas simultâneas.
+
+Serviço FTP
+
+Porta padrão: 21.
+
+Acesso FTP
+
+O acesso ao serviço FTP utiliza dois campos:
+
+Name: nome do usuário.
+Password: senha.
+Resultado
+
+Registrar se o serviço FTP respondeu aos testes e documentar os resultados observados.
+
+Evidência
+
+Adicionar um print da execução e dos resultados obtidos.

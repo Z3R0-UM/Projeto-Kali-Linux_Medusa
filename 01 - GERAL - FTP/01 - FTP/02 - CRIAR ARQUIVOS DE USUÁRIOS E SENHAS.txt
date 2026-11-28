@@ -1,0 +1,41 @@
+02 - CRIAR ARQUIVOS DE USUÁRIOS E SENHAS
+Objetivo
+
+Criar arquivos contendo usuários e senhas comuns para utilizar nos testes de autenticação do laboratório.
+
+1. Criar arquivo de usuários
+
+Comando utilizado:
+
+echo -e "user\nmsfadmin\nadmin\nroot" > users.txt
+
+Usuários adicionados:
+
+user
+msfadmin
+admin
+root
+
+2. Criar arquivo de senhas
+
+Comando utilizado:
+
+echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
+
+Senhas adicionadas:
+
+123456
+password
+qwerty
+msfadmin
+
+Resultado esperado
+
+Dois arquivos criados no Kali Linux:
+
+users.txt
+pass.txt
+
+Evidência
+
+Adicionar um print mostrando os arquivos criados e seu conteúdo.

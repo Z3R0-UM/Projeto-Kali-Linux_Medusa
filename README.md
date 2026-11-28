@@ -1,4 +1,4 @@
-# 🔐 Projeto Kali Linux + Medusa — Auditoria de Autenticação
+# 🔐 Projeto Kali Linux - Medusa — Auditoria de Autenticação
 
 ![Kali Linux](https://img.shields.io/badge/Kali%20Linux-Security-blue?logo=kalilinux)
 ![Medusa](https://img.shields.io/badge/Medusa-Password%20Auditing-red)
@@ -310,8 +310,6 @@ O objetivo deste projeto é desenvolver conhecimentos em cibersegurança, audito
 **Plataforma:** Digital Innovation One (DIO)
 
 **Programa:** Bootcamp Santander — Cibersegurança do Zero à Prática
-
-**Instrutora:** [Isadora Ferrão](https://www.linkedin.com/in/isadora-ferrao/)
 
 **Projeto:** Laboratório prático de auditoria de autenticação utilizando Kali Linux e Medusa.
 

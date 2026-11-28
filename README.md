@@ -76,6 +76,36 @@ Este repositório documenta a prática de auditoria de segurança em mecanismos 
 
 ## Estrutura do Repositório
 
+```mermaid
+flowchart LR
+    root["📁 Projeto-Kali-Medusa"]:::root
+
+    root --> readme["📄 README.md"]:::doc
+    root --> lab1["📂 01 - GERAL - FTP"]:::folder
+    root --> lab2["📂 02 - GERAL DVWA"]:::folder
+    root --> lab3["📂 03 - ESTUDO DE AUTENTICAÇÃO SMB"]:::folder
+
+    lab1 --> lab1_ftp["📂 01 - FTP"]:::folder
+    lab1 --> lab1_img["🖼️ img/ (01.PNG – 05.PNG)"]:::img
+    lab1_ftp --> f1["📄 01 - NMAP.txt"]:::doc
+    lab1_ftp --> f2["📄 02 - CRIAR ARQUIVOS DE USUÁRIOS E SENHAS.txt"]:::doc
+    lab1_ftp --> f3["📄 03 - MEDUSA.txt"]:::doc
+
+    lab2 --> lab2_doc["📄 TESTES NO DVWA.txt"]:::doc
+    lab2 --> lab2_img["🖼️ img/ (01.PNG – 05.PNG)"]:::img
+
+    lab3 --> lab3_doc["📄 ESTUDO DE AUTENTICAÇÃO SMB.txt"]:::doc
+    lab3 --> lab3_img["🖼️ img/ (01.PNG – 02.PNG)"]:::img
+
+    classDef root fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc
+    classDef folder fill:#0f4c81,stroke:#60a5fa,stroke-width:1.5px,color:#ffffff
+    classDef doc fill:#065f46,stroke:#34d399,stroke-width:1.5px,color:#ffffff
+    classDef img fill:#4c1d95,stroke:#a78bfa,stroke-width:1.5px,color:#ffffff
+```
+
+<details>
+<summary>Visualizar estrutura em formato de árvore de texto</summary>
+
 ```text
 Projeto-Kali-Medusa/
 ├── README.md
@@ -104,6 +134,8 @@ Projeto-Kali-Medusa/
         ├── 01.PNG
         └── 02.PNG
 ```
+
+</details>
 
 ---
 
@@ -301,5 +333,3 @@ O propósito deste estudo é desenvolver competências em cibersegurança, audit
 ## Considerações Finais
 
 Este projeto representa uma etapa importante na jornada de aprendizado em cibersegurança. Por meio dos laboratórios de **FTP**, **DVWA** e **SMB**, foi possível consolidar conhecimentos práticos sobre reconhecimento de serviços, enumeração, auditoria de autenticação e medidas de mitigação, além de estruturar a documentação técnica e as evidências de cada etapa.
-
-**Aprender, praticar, documentar e evoluir continuamente!** 🔐
